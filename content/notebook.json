@@ -688,7 +688,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "// Register map overlay\ntypedef struct {\n    volatile uint32_t CTRL;     // 0x00\n    volatile uint32_t STATUS;   // 0x04\n    volatile uint32_t DATA;     // 0x08\n} I2C_Regs_t;\n#define I2C0 ((I2C_Regs_t *)0x1E78A000u)\n\n// Packed protocol header (MCTP/PLDM-style)  ...packed is architecture based not owrk on all the processor , so use basic shiffting\ntypedef struct __attribute__((packed)) {\n    uint8_t  hdr_version;\n    uint8_t  dest_eid;\n    uint8_t  src_eid;\n    uint8_t  flags_tag;\n} mctp_hdr_t;\n\n// Function pointer dispatch table\ntypedef int (*cmd_handler_t)(const uint8_t *req, uint8_t *resp);\nstatic const cmd_handler_t handlers[] = { cmd_get_id, cmd_set_state };\n\ntypedef union {\n    uint32_t raw;                  // whole register\n    struct {\n        uint32_t enable   : 1;     // bit 0\n        uint32_t mode     : 2;     // bits 2:1\n        uint32_t reserved : 5;     // bits 7:3\n        uint32_t divider  : 8;     // bits 15:8\n        uint32_t          : 16;    // bits 31:16 unused\n    } bits;\n} ctrl_reg_t;"
+                    "text": "\n// Register map overlay\ntypedef struct {\n    volatile uint32_t CTRL;     // 0x00\n    volatile uint32_t STATUS;   // 0x04\n    volatile uint32_t DATA;     // 0x08\n} I2C_Regs_t;\n\n// => Here, I2C_Regs_t becomes an alias for the structure type. You don't need to write the struct keyword.\n\n// Register map overlay\nstruct  I2C_Regs_t{\n    volatile uint32_t CTRL;     // 0x00\n    volatile uint32_t STATUS;   // 0x04\n    volatile uint32_t DATA;     // 0x08\n} ;\n\n=> Here, struct I2C_Regs is the type name. Whenever you declare a variable, you must write struct I2C_Regs.\n\n\n#define I2C0 ((I2C_Regs_t *)0x1E78A000u)\n\n// Packed protocol header (MCTP/PLDM-style)  ...packed is architecture based not owrk on all the processor , so use basic shiffting\ntypedef struct __attribute__((packed)) {\n    uint8_t  hdr_version;\n    uint8_t  dest_eid;\n    uint8_t  src_eid;\n    uint8_t  flags_tag;\n} mctp_hdr_t;\n\n// Function pointer dispatch table\ntypedef int (*cmd_handler_t)(const uint8_t *req, uint8_t *resp);\n\nstatic const cmd_handler_t handlers[] = { cmd_get_id, cmd_set_state };\n\ntypedef union {\n    uint32_t raw;                  // whole register\n    struct {\n        uint32_t enable   : 1;     // bit 0\n        uint32_t mode     : 2;     // bits 2:1\n        uint32_t reserved : 5;     // bits 7:3\n        uint32_t divider  : 8;     // bits 15:8\n        uint32_t          : 16;    // bits 31:16 unused\n    } bits;\n} ctrl_reg_t;"
                   }
                 ]
               },
@@ -820,7 +820,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "{\n\nint a =1;\na=10;\na = 50;\nwhile(a==50){};\n}\n\nwithout volatile, the compiler will generate code which is equal to \n\n{\n\nint a=50;\nwhile(a==50}{};\n\n}\n\navoid this using  volatile int a =1;"
+                    "text": "{\n\nint a =1;\na=10;\na = 50;\nwhile(a==50){};\n}\n\nwithout volatile, the compiler will generate code which is equal to \n\n{\n\nint a=50;\nwhile(a==50}{};  // if this varibale is shared with some ISR, then there might be some issue\n\n}\n\navoid this using  volatile int a =1;"
                   }
                 ]
               },
@@ -3724,14 +3724,70 @@
                 ]
               },
               {
-                "type": "codeBlock",
+                "type": "callout",
                 "attrs": {
-                  "language": "c"
+                  "variant": "info"
                 },
                 "content": [
                   {
-                    "type": "text",
-                    "text": "char *p = \"hello\";    // two things: pointer variable p (4 bytes on 32-bit) + the literal in .rodata\nchar arr[] = \"hello\"; // one thing: 6 bytes of chars. No pointer variable .\n\n\"hello\" string can be in .rodata which will be copied in arr, or ot can be part of .ext , next instruction."
+                    "type": "bulletList",
+                    "content": [
+                      {
+                        "type": "listItem",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "char *p = \"hello\";    // two things: pointer variable p (4 bytes on 32-bit) + the literal in .rodata"
+                              },
+                              {
+                                "type": "hardBreak"
+                              },
+                              {
+                                "type": "text",
+                                "text": "char arr[] = \"hello\"; // one thing: 6 bytes of chars. No pointer variable."
+                              },
+                              {
+                                "type": "hardBreak"
+                              },
+                              {
+                                "type": "hardBreak"
+                              },
+                              {
+                                "type": "text",
+                                "text": "sizeof(p) = in 32 bit , 4 bytes in 64 bit , 8 bytes "
+                              },
+                              {
+                                "type": "hardBreak"
+                              },
+                              {
+                                "type": "hardBreak"
+                              },
+                              {
+                                "type": "text",
+                                "text": "how to check 32 bit or 64 bit -> sizeof(void*)"
+                              },
+                              {
+                                "type": "hardBreak"
+                              },
+                              {
+                                "type": "hardBreak"
+                              },
+                              {
+                                "type": "text",
+                                "text": "\"hello\" string can be in .rodata which will be copied in arr, or ot can be part of .ext , next instruction."
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
                   }
                 ]
               },
@@ -3744,7 +3800,7 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "Use case of static in local Variable "
+                    "text": "Use case of static in a local Variable "
                   }
                 ]
               },
@@ -12486,7 +12542,124 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "a & -a OR  (a & (~a+1)) ,  returns the rightmost set bit "
+                            "text": "a & ~(a-1) or a & -a OR  (a & (~a+1))  returns the rightmost set bit "
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": ". Count  all set bits without a loop: lookup table."
+                          },
+                          {
+                            "type": "text",
+                            "text": " You build a 256-entry table where "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "table[i]"
+                          },
+                          {
+                            "type": "text",
+                            "text": " holds the number of set bits in the byte "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "i"
+                          },
+                          {
+                            "type": "text",
+                            "text": ". For example, "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "table[7]"
+                          },
+                          {
+                            "type": "text",
+                            "text": " is 3, because 7 is "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "00000111"
+                          },
+                          {
+                            "type": "text",
+                            "text": ". To count bits in a 32-bit number, you pull out each byte with a shift and the mask"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "0xFF"
+                          },
+                          {
+                            "type": "text",
+                            "text": ", look each one up, and add the four results:"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "c"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "codeBlock",
+                        "attrs": {
+                          "language": "c"
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "count = table[num & 0xFF] + table[(num >> 8) & 0xFF]\n      + table[(num >> 16) & 0xFF] + table[num >> 24];\n"
                           }
                         ]
                       }
@@ -12495,12 +12668,247 @@
                 ]
               },
               {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Got it. Here's the list again with that line added under resource bitmaps:"
+                  }
+                ]
+              },
+              {
+                "type": "orderedList",
+                "attrs": {
+                  "start": 1,
+                  "type": null
+                },
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Parity and ECC:"
+                          },
+                          {
+                            "type": "text",
+                            "text": " a parity bit is just whether the number of set bits is odd or even."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Resource bitmaps:"
+                          },
+                          {
+                            "type": "text",
+                            "text": " the popcount tells you how many buffers, DMA channels or interrupts are free or pending."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "bulletList",
+                        "content": [
+                          {
+                            "type": "listItem",
+                            "content": [
+                              {
+                                "type": "paragraph",
+                                "attrs": {
+                                  "textAlign": null,
+                                  "indent": 0
+                                },
+                                "content": [
+                                  {
+                                    "type": "text",
+                                    "marks": [
+                                      {
+                                        "type": "bold"
+                                      }
+                                    ],
+                                    "text": "For 1000 blocks:"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": " use an array of 32 "
+                                  },
+                                  {
+                                    "type": "text",
+                                    "marks": [
+                                      {
+                                        "type": "code"
+                                      }
+                                    ],
+                                    "text": "uint32_t"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": " words. Block "
+                                  },
+                                  {
+                                    "type": "text",
+                                    "marks": [
+                                      {
+                                        "type": "code"
+                                      }
+                                    ],
+                                    "text": "n"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": " lives in word "
+                                  },
+                                  {
+                                    "type": "text",
+                                    "marks": [
+                                      {
+                                        "type": "code"
+                                      }
+                                    ],
+                                    "text": "n / 32"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": ", at bit "
+                                  },
+                                  {
+                                    "type": "text",
+                                    "marks": [
+                                      {
+                                        "type": "code"
+                                      }
+                                    ],
+                                    "text": "n % 32"
+                                  },
+                                  {
+                                    "type": "text",
+                                    "text": ". To count free blocks, add up the popcount of each word."
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Status registers:"
+                          },
+                          {
+                            "type": "text",
+                            "text": " count how many lanes, cores or devices report \"up\"."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "DRAM testing:"
+                          },
+                          {
+                            "type": "text",
+                            "text": " XOR the expected data with the read-back data, and the set-bit count is the number of failing bits."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
+              },
+              {
                 "type": "image",
                 "attrs": {
                   "src": "content/media/2026-10/mvwg1w49-image.png",
                   "alt": "image",
                   "width": null,
                   "align": "center"
+                }
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
                 }
               },
               {
@@ -12752,7 +13160,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Check power of 4, 8,16 ?"
+                            "text": "Check power of 4, 8,16 ? always check 0 condition"
                           }
                         ]
                       }
@@ -44836,10 +45244,558 @@
                 }
               },
               {
+                "type": "heading",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0,
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "DDR4 & DDR5"
+                  }
+                ]
+              },
+              {
                 "type": "paragraph",
                 "attrs": {
                   "textAlign": null,
                   "indent": 0
+                }
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "content/media/2026-11/mwhhnf5r-image.png",
+                  "alt": "image",
+                  "width": null,
+                  "align": "center"
+                }
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "DDR4"
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "attrs": {
+                  "src": "content/media/2026-11/mwhhsb1s-image.png",
+                  "alt": "image",
+                  "width": null,
+                  "align": "center"
+                }
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Here's a list of likely DDR interview questions, grouped by topic, each with a short answer hint. Since your background is PLDM, CXL and BMC work, I've included a section on platform and firmware questions, which are often asked for those roles."
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0,
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Basics"
+                  }
+                ]
+              },
+              {
+                "type": "orderedList",
+                "attrs": {
+                  "start": 1,
+                  "type": null
+                },
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "What is DRAM, and why does it need refresh?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " Each bit is charge on a capacitor, the charge leaks, so it must be rewritten every 32–64 ms (tREFI/tRFC)."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "What does \"double data rate\" mean?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " Data moves on both clock edges, so 3200 MHz gives 6400 MT/s."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "DRAM vs SRAM?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " DRAM uses one transistor and one capacitor per bit: dense, cheap, slower, needs refresh. SRAM uses six transistors: fast and needs no refresh; it's used for caches."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "How do you calculate bandwidth?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " MT/s × bus width in bytes. DDR4-3200 × 8 bytes = 25.6 GB/s per channel."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0,
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Organization"
+                  }
+                ]
+              },
+              {
+                "type": "orderedList",
+                "attrs": {
+                  "start": 5,
+                  "type": null
+                },
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Explain channel, DIMM, rank, chip, bank group, bank, row and column."
+                          },
+                          {
+                            "type": "text",
+                            "text": " Use the diagram from earlier."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "What's a rank?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " A set of chips that together fill the bus width (64 bits, or 72 with ECC) and are selected by one chip-select."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "x4 vs x8 chips?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " Data width per chip. An x4 rank needs 16 chips, an x8 rank needs 8. x4 is better for ECC protection such as Chipkill."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Why do bank groups exist?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " Accesses to different bank groups can be issued back to back (tCCD_S), while accesses within the same group must wait longer (tCCD_L). This increases parallelism."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "How many banks do DDR4 and DDR5 have?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " DDR4: 4 groups × 4 = 16. DDR5: 8 × 4 = 32 (for typical densities)."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0,
+                  "level": 2
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Commands and timing"
+                  }
+                ]
+              },
+              {
+                "type": "orderedList",
+                "attrs": {
+                  "start": 10,
+                  "type": null
+                },
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Walk through a read."
+                          },
+                          {
+                            "type": "text",
+                            "text": " ACT (open the row), then RD (after tRCD), data after CL, then PRE (closes the row, tRP)."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Define CL, tRCD, tRP and tRAS."
+                          },
+                          {
+                            "type": "text",
+                            "text": " CAS latency; ACT-to-RD delay; precharge time; minimum time a row stays open."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "What does \"DDR4-3200 CL22\" mean for latency?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " CL22 at a 1600 MHz clock is about 13.75 ns. Higher speed with higher CL can mean similar latency."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Row hit, row miss, row conflict?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " Hit: the row is already open, so only RD is needed. Miss: the bank is idle, so ACT then RD. Conflict: another row is open, so PRE, ACT, then RD (slowest)."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "What's burst length?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " Transfers per command: BL8 on DDR4, BL16 on DDR5. Each gives one 64-byte cache line."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "What's tFAW?"
+                          },
+                          {
+                            "type": "text",
+                            "text": " At most four activates within a time window, to limit power draw."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0,
+                  "level": 2
+                }
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0,
+                  "level": 2
                 }
               },
               {
