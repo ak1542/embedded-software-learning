@@ -5749,7 +5749,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "// wire is big-endian\nuint32_t len = ((uint32_t)buf[0] << 24) | ((uint32_t)buf[1] << 16) |\n               ((uint32_t)buf[2] << 8)  |  (uint32_t)buf[3];\n// wire is little-endian\nuint32_t len = (uint32_t)buf[0]         | ((uint32_t)buf[1] << 8) |\n               ((uint32_t)buf[2] << 16) | ((uint32_t)buf[3] << 24);"
+                            "text": "// wire is big-endian\nuint32_t len = ((uint32_t)buf[0] << 24) | ((uint32_t)buf[1] << 16) |\n               ((uint32_t)buf[2] << 8)  |  (uint32_t)buf[3];\n\nor uint32_t len = *(uint32_t *)buff; will work in big -endian\n\n// wire is little-endian\nuint32_t len = (uint32_t)buf[0]         | ((uint32_t)buf[1] << 8) |\n               ((uint32_t)buf[2] << 16) | ((uint32_t)buf[3] << 24);"
                           }
                         ]
                       }
@@ -5914,6 +5914,24 @@
                           {
                             "type": "text",
                             "text": ", I/O), so you must read the byte at the lowest address."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "V has to be more than 8 bit number , in UINT8_t you can not detect"
                           }
                         ]
                       }
