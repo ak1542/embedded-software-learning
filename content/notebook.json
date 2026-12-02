@@ -667,6 +667,153 @@
                 ]
               },
               {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "in unsigned int overflow is not an issue and in signed it is"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "INT_MAX = (1U<<31)-1, INT_MIN = - (1U<<31)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": " "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "((to - from) % y + y) % y; "
+                          },
+                          {
+                            "type": "text",
+                            "text": "why like this? In mathematics, the result of "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "−𝟏𝟎(𝐦𝐨𝐝𝟖) is 𝟔, but in C it is -2"
+                          },
+                          {
+                            "type": "text",
+                            "text": "., used in difference calculation in circulr array "
+                          }
+                        ]
+                      },
+                      {
+                        "type": "callout",
+                        "attrs": {
+                          "variant": "info"
+                        },
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 1
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "((3-255)%256 +256 )%256 ~=  uint8_t(3-255) .. "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "same thing"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "   A-B+1 = including A and B; A-B => only including B"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
+              },
+              {
                 "type": "heading",
                 "attrs": {
                   "textAlign": null,
@@ -688,9 +835,1180 @@
                 "content": [
                   {
                     "type": "text",
-                    "text": "\n// Register map overlay\ntypedef struct {\n    volatile uint32_t CTRL;     // 0x00\n    volatile uint32_t STATUS;   // 0x04\n    volatile uint32_t DATA;     // 0x08\n} I2C_Regs_t;\n\n// => Here, I2C_Regs_t becomes an alias for the structure type. You don't need to write the struct keyword.\n\n// Register map overlay\nstruct  I2C_Regs_t{\n    volatile uint32_t CTRL;     // 0x00\n    volatile uint32_t STATUS;   // 0x04\n    volatile uint32_t DATA;     // 0x08\n} ;\n\n=> Here, struct I2C_Regs is the type name. Whenever you declare a variable, you must write struct I2C_Regs.\n\n\n#define I2C0 ((I2C_Regs_t *)0x1E78A000u)\n\n// Packed protocol header (MCTP/PLDM-style)  ...packed is architecture based not owrk on all the processor , so use basic shiffting\ntypedef struct __attribute__((packed)) {\n    uint8_t  hdr_version;\n    uint8_t  dest_eid;\n    uint8_t  src_eid;\n    uint8_t  flags_tag;\n} mctp_hdr_t;\n\n// Function pointer dispatch table\ntypedef int (*cmd_handler_t)(const uint8_t *req, uint8_t *resp);\n\nstatic const cmd_handler_t handlers[] = { cmd_get_id, cmd_set_state };\n\ntypedef union {\n    uint32_t raw;                  // whole register\n    struct {\n        uint32_t enable   : 1;     // bit 0\n        uint32_t mode     : 2;     // bits 2:1\n        uint32_t reserved : 5;     // bits 7:3\n        uint32_t divider  : 8;     // bits 15:8\n        uint32_t          : 16;    // bits 31:16 unused\n    } bits;\n} ctrl_reg_t;"
+                    "text": "\n// Register map overlay\ntypedef struct {\n    volatile uint32_t CTRL;     // 0x00\n    volatile uint32_t STATUS;   // 0x04\n    volatile uint32_t DATA;     // 0x08\n} I2C_Regs_t;\n\n// => Here, I2C_Regs_t becomes an alias for the structure type. You don't need to write the struct keyword.\n\n// Register map overlay\nstruct  I2C_Regs_t{\n    volatile uint32_t CTRL;     // 0x00\n    volatile uint32_t STATUS;   // 0x04\n    volatile uint32_t DATA;     // 0x08\n} ;\n\n=> Here, struct I2C_Regs is the type name. Whenever you declare a variable, you must write struct I2C_Regs.\n\n\n#define I2C0 ((I2C_Regs_t *)0x1E78A000u)\n\n// Packed protocol header (MCTP/PLDM-style)  ...packed is architecture based not owrk on all the processor , so use basic shiffting\ntypedef struct __attribute__((packed)) {\n    uint8_t  hdr_version;\n    uint8_t  dest_eid;\n    uint8_t  src_eid;\n    uint8_t  flags_tag;\n} mctp_hdr_t;\n\n// Function pointer dispatch table\ntypedef int (*cmd_handler_t)(const uint8_t *req, uint8_t *resp);\n\nstatic const cmd_handler_t handlers[] = { cmd_get_id, cmd_set_state };\n\ntypedef union {\n    uint32_t raw;                  // whole register\n    struct {\n        uint32_t enable   : 1;     // bit 0\n        uint32_t mode     : 2;     // bits 2:1\n        uint32_t reserved : 5;     // bits 7:3\n        uint32_t divider  : 8;     // bits 15:8\n        uint32_t          : 16;    // bits 31:16 unused\n    } bits;\n} ctrl_reg_t;\n\n=> in union memeory is shared by all the member:\n=>sizeof(ctrl_reg_t) is 4 byte"
                   }
                 ]
+              },
+              {
+                "type": "heading",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0,
+                  "level": 3
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "Bit-field"
+                  },
+                  {
+                    "type": "text",
+                    "text": " "
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "A "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "bit-field"
+                  },
+                  {
+                    "type": "text",
+                    "text": " is a struct member declared with a width in bits, so several small values can share one integer:"
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": "c"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "struct Flags {\n    unsigned int enable : 1;\n    unsigned int mode   : 3;\n    unsigned int count  : 4;\n};   // all three fit in one 4-byte unsigned int\n"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "It saves memory and reads nicely ("
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "f.mode = 5;"
+                  },
+                  {
+                    "type": "text",
+                    "text": "), but you should be careful with it, especially in firmware. The main reasons:"
+                  }
+                ]
+              },
+              {
+                "type": "orderedList",
+                "attrs": {
+                  "start": 1,
+                  "type": null
+                },
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "The layout isn't defined by the C standard."
+                          },
+                          {
+                            "type": "text",
+                            "text": " Which bit a field starts at (LSB or MSB first), whether a field may straddle two storage units, and how padding is added are all up to the compiler and ABI. The same struct can have different bit positions on GCC, Clang, ARMCC or IAR, or on big-endian vs little-endian targets. For hardware registers or protocol headers (MCTP, PLDM, I2C packets), where each bit must be in an exact place, this is a real problem."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Signedness is unclear."
+                          },
+                          {
+                            "type": "text",
+                            "text": " "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "int x : 1;"
+                          },
+                          {
+                            "type": "text",
+                            "text": " may be signed or unsigned depending on the compiler, so a 1-bit field can hold -1 and 0 instead of 0 and 1. If you use bit-fields at all, always write "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "signed"
+                          },
+                          {
+                            "type": "text",
+                            "text": " or "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "unsigned"
+                          },
+                          {
+                            "type": "text",
+                            "text": "."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Values wrap silently."
+                          },
+                          {
+                            "type": "text",
+                            "text": " Assigning 9 to a 3-bit field stores 1, and the compiler may only warn."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "You can't take the address"
+                          },
+                          {
+                            "type": "text",
+                            "text": " of a bit-field ("
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "&f.mode"
+                          },
+                          {
+                            "type": "text",
+                            "text": " is an error), so you can't pass it to a function that takes a pointer."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Writes aren't atomic."
+                          },
+                          {
+                            "type": "text",
+                            "text": " Setting one field is a read-modify-write of the whole storage unit. If an ISR and main code, or two threads, update different fields of the same word, one update can be lost."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "The generated code can be slower or larger"
+                          },
+                          {
+                            "type": "text",
+                            "text": " than a direct mask-and-shift, because the compiler has to do the extraction and insertion itself."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Masks are just "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "&"
+                  },
+                  {
+                    "type": "text",
+                    "text": ", "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "|"
+                  },
+                  {
+                    "type": "text",
+                    "text": ", "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "^"
+                  },
+                  {
+                    "type": "text",
+                    "text": ", "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "~"
+                  },
+                  {
+                    "type": "text",
+                    "text": " and shifts used on specific bits. Here are the patterns you'll use most, from basic to firmware-style."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "1. The four basic operations"
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": "c"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "uint32_t reg = 0;\n\nreg |=  (1u << 3);        // set bit 3\nreg &= ~(1u << 3);        // clear bit 3\nreg ^=  (1u << 3);        // toggle bit 3\nif (reg & (1u << 3)) { }  // test bit 3\n"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Write "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "1u"
+                  },
+                  {
+                    "type": "text",
+                    "text": ", not "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "1"
+                  },
+                  {
+                    "type": "text",
+                    "text": ". "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "1 << 31"
+                  },
+                  {
+                    "type": "text",
+                    "text": " on a signed int is undefined behaviour."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "2. Name your bits"
+                  },
+                  {
+                    "type": "text",
+                    "text": " so the code reads like the datasheet:"
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": "c"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "#define BIT(n)        (1u << (n))\n#define STATUS_READY  BIT(0)\n#define STATUS_ERR    BIT(1)\n#define CTRL_ENABLE   BIT(7)\n\n#define STATUS_REG (*(volatile uint32_t *)0x40000000u)\n\nwhile (!(STATUS_REG & STATUS_READY)) { }   // wait until ready\nif (STATUS_REG & STATUS_ERR) { /* handle error */ }\n"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "3. Multi-bit fields (e.g. bits [6:4] = mode)"
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": "c"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "#define MODE_SHIFT 4\n#define MODE_MASK  (0x7u << MODE_SHIFT)            // 0x70\n\n#define GET_MODE(r)    (((r) & MODE_MASK) >> MODE_SHIFT)\n#define SET_MODE(r, m) (((r) & ~MODE_MASK) | (((m) << MODE_SHIFT) & MODE_MASK))\n"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Worked example with "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "reg = 0xA5"
+                  },
+                  {
+                    "type": "text",
+                    "text": " ("
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "1010 0101"
+                  },
+                  {
+                    "type": "text",
+                    "text": "):"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "GET_MODE(0xA5)"
+                          },
+                          {
+                            "type": "text",
+                            "text": ": "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "0xA5 & 0x70 = 0x20"
+                          },
+                          {
+                            "type": "text",
+                            "text": ", then "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": ">> 4"
+                          },
+                          {
+                            "type": "text",
+                            "text": " gives "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "2"
+                          },
+                          {
+                            "type": "text",
+                            "text": "."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "SET_MODE(0xA5, 5)"
+                          },
+                          {
+                            "type": "text",
+                            "text": ": clear the field with "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "0xA5 & ~0x70 = 0x85"
+                          },
+                          {
+                            "type": "text",
+                            "text": ", then OR in "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "(5 << 4) = 0x50"
+                          },
+                          {
+                            "type": "text",
+                            "text": ", giving "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "0xD5"
+                          },
+                          {
+                            "type": "text",
+                            "text": "."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "The pattern is always: clear the field with "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "code"
+                      }
+                    ],
+                    "text": "& ~MASK"
+                  },
+                  {
+                    "type": "text",
+                    "text": ", then OR in the new value that has been shifted and masked."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "You can also build the mask from bit positions:"
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": "c"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "#define GENMASK(h, l)  ((~0u >> (31 - (h))) & (~0u << (l)))   // 32-bit\n// GENMASK(6, 4) = 0x70\n"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "4. Parsing a packet header byte"
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": "c"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "uint8_t b = 0x1A;                  // 0001 1010\nuint8_t version = (b >> 4) & 0x0F; // 1\nuint8_t type    =  b       & 0x0F; // 10 (0xA)\n"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Build a 32-bit value from bytes without depending on endianness:"
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": "c"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "uint32_t v = (uint32_t)p[0]\n           | (uint32_t)p[1] << 8\n           | (uint32_t)p[2] << 16\n           | (uint32_t)p[3] << 24;   // little-endian bytes\n"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "5. Small tricks worth knowing"
+                  }
+                ]
+              },
+              {
+                "type": "codeBlock",
+                "attrs": {
+                  "language": "c"
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "x & 1                  // odd?\nx & (x - 1)            // clear lowest set bit; 0 means power of two (or 0)\nx & -x                 // isolate lowest set bit\n(x + 7) & ~7u          // round up to a multiple of 8 (x+n-1) & (n-1)\nx & ~7u                // round down to a multiple of 8 , (x) & (n-1)\nfor (n = 0; x; n++) x &= x - 1;   // count set bits\n"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "6. Pitfalls to avoid"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Parenthesise."
+                          },
+                          {
+                            "type": "text",
+                            "text": " "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "a & b == 3"
+                          },
+                          {
+                            "type": "text",
+                            "text": " is "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "a & (b == 3)"
+                          },
+                          {
+                            "type": "text",
+                            "text": ". Write "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "(a & b) == 3"
+                          },
+                          {
+                            "type": "text",
+                            "text": "."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Use unsigned types"
+                          },
+                          {
+                            "type": "text",
+                            "text": " for masks and shifts. Right-shifting a negative signed value is implementation-defined."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "~"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": " on a small type promotes it."
+                          },
+                          {
+                            "type": "text",
+                            "text": " "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "~(uint8_t)0x0F"
+                          },
+                          {
+                            "type": "text",
+                            "text": " is an "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "int"
+                          },
+                          {
+                            "type": "text",
+                            "text": " with all the upper bits set ("
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "0xFFFFFFF0"
+                          },
+                          {
+                            "type": "text",
+                            "text": "), so cast the result back to "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "uint8_t"
+                          },
+                          {
+                            "type": "text",
+                            "text": " if you need 8 bits."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Never shift by the width or more."
+                          },
+                          {
+                            "type": "text",
+                            "text": " "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "x << 32"
+                          },
+                          {
+                            "type": "text",
+                            "text": " on a 32-bit value is undefined."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Write-1-to-clear (W1C) registers."
+                          },
+                          {
+                            "type": "text",
+                            "text": " Many status registers clear a bit when you write a 1 to it. "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "reg |= FLAG"
+                          },
+                          {
+                            "type": "text",
+                            "text": " then also writes back every other set bit and clears all of them. Write just the bit you want: "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "reg = FLAG;"
+                          },
+                          {
+                            "type": "text",
+                            "text": ". Check the datasheet for the register type."
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Read-modify-write on a register that an ISR also changes"
+                          },
+                          {
+                            "type": "text",
+                            "text": " can lose an update. Disable interrupts around it, or use atomic or bit-band access if the hardware offers it."
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
               },
               {
                 "type": "heading",
@@ -21139,13 +22457,17 @@
                 ]
               },
               {
-                "type": "image",
+                "type": "paragraph",
                 "attrs": {
-                  "src": "https://public.www.evernote.com/resources/s456/f7c994b3-b628-56b0-2167-f169784f41a8",
-                  "alt": "",
-                  "width": null,
-                  "align": "center"
-                }
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": " "
+                  }
+                ]
               },
               {
                 "type": "bulletList",
@@ -21162,153 +22484,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "INT_MAX = (1U<<31)-1, INT_MIN = - (1U<<31)"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": " "
-                          },
-                          {
-                            "type": "text",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ],
-                            "text": "((to - from) % y + y) % y; "
-                          },
-                          {
-                            "type": "text",
-                            "text": "why like this? In mathematics, the result of "
-                          },
-                          {
-                            "type": "text",
-                            "marks": [
-                              {
-                                "type": "bold"
-                              }
-                            ],
-                            "text": "−𝟏𝟎(𝐦𝐨𝐝𝟖) is 𝟔, but in C it is -2"
-                          },
-                          {
-                            "type": "text",
-                            "text": "., used in difference calculation in circulr array "
-                          }
-                        ]
-                      },
-                      {
-                        "type": "callout",
-                        "attrs": {
-                          "variant": "info"
-                        },
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "attrs": {
-                              "textAlign": null,
-                              "indent": 1
-                            },
-                            "content": [
-                              {
-                                "type": "text",
-                                "text": "((3-255)%256 +256 )%256 ~=  uint8_t(3-255) .. "
-                              },
-                              {
-                                "type": "text",
-                                "marks": [
-                                  {
-                                    "type": "bold"
-                                  }
-                                ],
-                                "text": "same thing"
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "   A-B+1 = including A and B; A-B => only including B"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "1UL<<x, ~0UL, ~0U, ~0x1U "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
                             "text": "w1c -> write 1 to clear, and with mask;"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Union and structure"
                           }
                         ]
                       }
