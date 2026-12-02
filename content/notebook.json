@@ -22165,7 +22165,7 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Implement ring buffer (0 slots wasted-> use size  and 1 wasted, head+1 ==tail ->full)"
+                                "text": "Implement ring buffer (0 slots wasted-> use size or (head -tail for size)  and 1 wasted, head+1 ==tail ->full)"
                               }
                             ]
                           }
@@ -22206,6 +22206,319 @@
                             ]
                           }
                         ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null,
+                      "indent": 0
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "The algorithm runs in two distinct phases: ["
+                      },
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://www.instagram.com/reel/DYGySHyPGPR/",
+                              "target": "_blank",
+                              "rel": "noopener noreferrer",
+                              "class": null
+                            }
+                          }
+                        ],
+                        "text": "1"
+                      },
+                      {
+                        "type": "text",
+                        "text": "]"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "orderedList",
+                    "attrs": {
+                      "start": 1,
+                      "type": null
+                    },
+                    "content": [
+                      {
+                        "type": "listItem",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  },
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "Detect the Loop."
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " Initialize two pointers, "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "slow"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " and "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "fast"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": ", at the "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "head"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " of the linked list. Move "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "slow"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " one step at a time ("
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "slow = slow.next"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": ") and "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "fast"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " two steps at a time ("
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "fast = fast.next.next"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": "). If "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "fast"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " reaches"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "null"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": ", there is no loop. If "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "slow"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " and "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "fast"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " meet at the same node, a loop exists."
+                              }
+                            ]
+                          }
+                        ]
                       },
                       {
                         "type": "listItem",
@@ -22219,7 +22532,229 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "stack using array, queue"
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  },
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "Find the Starting Node."
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " Keep "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "fast"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " at the meeting point and reset "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "slow"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": " back to the "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "head"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": ". Move both pointers "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  },
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "one step at a time"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": ""
+                                    }
+                                  }
+                                ],
+                                "text": ". The node where they collide again is the exact start of the loop."
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "bulletList",
+                    "content": [
+                      {
+                        "type": "listItem",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Stack using "
+                              }
+                            ]
+                          },
+                          {
+                            "type": "bulletList",
+                            "content": [
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "one array "
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "one queue: "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "textStyle",
+                                            "attrs": {
+                                              "color": ""
+                                            }
+                                          }
+                                        ],
+                                        "text": "To implement a "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "bold"
+                                          }
+                                        ],
+                                        "text": "LIFO (Last-In, First-Out) stack using a single FIFO (First-In, First-Out) queue"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": ", you rotate the queue during every "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "code"
+                                          }
+                                        ],
+                                        "text": "push"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": " operation so that the newest element always sits at the front"
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           }
@@ -22240,6 +22775,77 @@
                                 "text": "Queue using stack"
                               }
                             ]
+                          },
+                          {
+                            "type": "bulletList",
+                            "content": [
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": "left",
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "textStyle",
+                                            "attrs": {
+                                              "color": ""
+                                            }
+                                          },
+                                          {
+                                            "type": "bold"
+                                          },
+                                          {
+                                            "type": "highlight"
+                                          }
+                                        ],
+                                        "text": "You can implement a FIFO (First-In, First-Out) queue using "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "bold"
+                                          },
+                                          {
+                                            "type": "highlight"
+                                          }
+                                        ],
+                                        "text": "one explicit stack plus the call (recursion) stack"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": ","
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": "left",
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "Queue using two stacks"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
                           }
                         ]
                       },
@@ -22255,11 +22861,42 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Tree and graph traversal "
+                                "text": "Tree and graph traversal: BFS and DFS"
                               }
                             ]
                           }
                         ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null,
+                      "indent": 0
+                    }
+                  },
+                  {
+                    "type": "paragraph",
+                    "attrs": {
+                      "textAlign": null,
+                      "indent": 0
+                    },
+                    "content": [
+                      {
+                        "type": "text",
+                        "marks": [
+                          {
+                            "type": "link",
+                            "attrs": {
+                              "href": "https://embeddedinterviewlab.com/coding/implement-memcpy/",
+                              "target": "_blank",
+                              "rel": "noopener noreferrer",
+                              "class": null
+                            }
+                          }
+                        ],
+                        "text": "https://embeddedinterviewlab.com/coding/implement-memcpy/"
                       }
                     ]
                   },
@@ -22279,24 +22916,83 @@
                           {
                             "type": "paragraph",
                             "attrs": {
-                              "textAlign": null,
-                              "indent": 0
+                              "textAlign": "left",
+                              "indent": 1
                             },
                             "content": [
                               {
                                 "type": "text",
                                 "marks": [
                                   {
-                                    "type": "link",
-                                    "attrs": {
-                                      "href": "https://embeddedinterviewlab.com/coding/implement-memcpy/",
-                                      "target": "_blank",
-                                      "rel": "noopener noreferrer",
-                                      "class": null
-                                    }
+                                    "type": "code"
                                   }
                                 ],
-                                "text": "https://embeddedinterviewlab.com/coding/implement-memcpy/"
+                                "text": "memcpy"
+                              },
+                              {
+                                "type": "text",
+                                "text": " copies forward, byte by byte"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": ", in "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "memcpy"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", the source and destination memory addresses must not overlap. If the memory regions do overlap, the behavior of "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "memcpy"
+                              },
+                              {
+                                "type": "text",
+                                "text": " is "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "undefined"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", which can lead to data corruption. As you correctly noted, if there is any chance of an overlap, you must use "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "code"
+                                  }
+                                ],
+                                "text": "memmove"
+                              },
+                              {
+                                "type": "text",
+                                "text": " instead"
                               }
                             ]
                           }
@@ -22311,79 +23007,6 @@
                       "indent": 1
                     },
                     "content": [
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "Yes, in "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "code"
-                          }
-                        ],
-                        "text": "memcpy"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", the source and destination memory addresses must not overlap. If the memory regions do overlap, the behavior of "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "code"
-                          }
-                        ],
-                        "text": "memcpy"
-                      },
-                      {
-                        "type": "text",
-                        "text": " is "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "undefined"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", which can lead to data corruption. As you correctly noted, if there is any chance of an overlap, you must use "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "code"
-                          }
-                        ],
-                        "text": "memmove"
-                      },
-                      {
-                        "type": "text",
-                        "text": " instead"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": "left",
-                      "indent": 1
-                    },
-                    "content": [
-                      {
-                        "type": "hardBreak"
-                      },
                       {
                         "type": "text",
                         "text": "=> always"
@@ -22435,7 +23058,100 @@
                                     }
                                   }
                                 ],
-                                "text": "https://embeddedinterviewlab.com/coding/implement-memmove/"
+                                "text": "https://embeddedinterviewlab.com/coding/implement-memmove/ "
+                              }
+                            ]
+                          },
+                          {
+                            "type": "bulletList",
+                            "content": [
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "memmove is safe "
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "If "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "code"
+                                          }
+                                        ],
+                                        "text": "dst"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": " is below "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "code"
+                                          }
+                                        ],
+                                        "text": "src"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": " (or the regions don't overlap), copy forward from the first byte; if "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "code"
+                                          }
+                                        ],
+                                        "text": "dst"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": " is above "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "code"
+                                          }
+                                        ],
+                                        "text": "src"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": " and they overlap, copy backward from the last byte."
+                                      }
+                                    ]
+                                  }
+                                ]
                               }
                             ]
                           }
