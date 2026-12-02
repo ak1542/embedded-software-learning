@@ -21934,6 +21934,323 @@
                             "content": [
                               {
                                 "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "link",
+                                    "attrs": {
+                                      "href": "https://embeddedinterviewlab.com/coding/implement-memcpy/",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "class": null
+                                    }
+                                  }
+                                ],
+                                "text": "https://embeddedinterviewlab.com/coding/implement-memcpy/"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            }
+                          },
+                          {
+                            "type": "bulletList",
+                            "content": [
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": "left",
+                                      "indent": 1
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "code"
+                                          }
+                                        ],
+                                        "text": "memcpy"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": " copies forward, byte by byte"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "bold"
+                                          }
+                                        ],
+                                        "text": ", in "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "code"
+                                          }
+                                        ],
+                                        "text": "memcpy"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": ", the source and destination memory addresses must not overlap. If the memory regions do overlap, the behavior of "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "code"
+                                          }
+                                        ],
+                                        "text": "memcpy"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": " is "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "bold"
+                                          }
+                                        ],
+                                        "text": "undefined"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": ", which can lead to data corruption. As you correctly noted, if there is any chance of an overlap, you must use "
+                                      },
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "code"
+                                          }
+                                        ],
+                                        "text": "memmove"
+                                      },
+                                      {
+                                        "type": "text",
+                                        "text": " instead"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": "left",
+                              "indent": 1
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "=> always"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "textStyle",
+                                    "attrs": {
+                                      "color": "rgb(23, 76, 211)"
+                                    }
+                                  },
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": " use unsigned char"
+                              },
+                              {
+                                "type": "text",
+                                "text": " for byte copy "
+                              }
+                            ]
+                          },
+                          {
+                            "type": "bulletList",
+                            "content": [
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "link",
+                                            "attrs": {
+                                              "href": "https://embeddedinterviewlab.com/coding/implement-memmove/",
+                                              "target": "_blank",
+                                              "rel": "noopener noreferrer",
+                                              "class": null
+                                            }
+                                          }
+                                        ],
+                                        "text": "https://embeddedinterviewlab.com/coding/implement-memmove/ "
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "bulletList",
+                                    "content": [
+                                      {
+                                        "type": "listItem",
+                                        "content": [
+                                          {
+                                            "type": "paragraph",
+                                            "attrs": {
+                                              "textAlign": null,
+                                              "indent": 0
+                                            },
+                                            "content": [
+                                              {
+                                                "type": "text",
+                                                "text": "memmove is safe "
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      },
+                                      {
+                                        "type": "listItem",
+                                        "content": [
+                                          {
+                                            "type": "paragraph",
+                                            "attrs": {
+                                              "textAlign": null,
+                                              "indent": 0
+                                            },
+                                            "content": [
+                                              {
+                                                "type": "text",
+                                                "text": "If "
+                                              },
+                                              {
+                                                "type": "text",
+                                                "marks": [
+                                                  {
+                                                    "type": "code"
+                                                  }
+                                                ],
+                                                "text": "dst"
+                                              },
+                                              {
+                                                "type": "text",
+                                                "text": " is below "
+                                              },
+                                              {
+                                                "type": "text",
+                                                "marks": [
+                                                  {
+                                                    "type": "code"
+                                                  }
+                                                ],
+                                                "text": "src"
+                                              },
+                                              {
+                                                "type": "text",
+                                                "text": " (or the regions don't overlap), copy forward from the first byte; if "
+                                              },
+                                              {
+                                                "type": "text",
+                                                "marks": [
+                                                  {
+                                                    "type": "code"
+                                                  }
+                                                ],
+                                                "text": "dst"
+                                              },
+                                              {
+                                                "type": "text",
+                                                "text": " is above "
+                                              },
+                                              {
+                                                "type": "text",
+                                                "marks": [
+                                                  {
+                                                    "type": "code"
+                                                  }
+                                                ],
+                                                "text": "src"
+                                              },
+                                              {
+                                                "type": "text",
+                                                "text": " and they overlap, copy backward from the last byte."
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "marks": [
+                                          {
+                                            "type": "link",
+                                            "attrs": {
+                                              "href": "https://embeddedinterviewlab.com/coding/sequence-number-wraparound/",
+                                              "target": "_blank",
+                                              "rel": "noopener noreferrer",
+                                              "class": null
+                                            }
+                                          }
+                                        ],
+                                        "text": "https://embeddedinterviewlab.com/coding/sequence-number-wraparound/"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "listItem",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            },
+                            "content": [
+                              {
+                                "type": "text",
                                 "text": "Implementation of malloc using a linked list "
                               }
                             ]
@@ -22881,312 +23198,7 @@
                     "attrs": {
                       "textAlign": null,
                       "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "link",
-                            "attrs": {
-                              "href": "https://embeddedinterviewlab.com/coding/implement-memcpy/",
-                              "target": "_blank",
-                              "rel": "noopener noreferrer",
-                              "class": null
-                            }
-                          }
-                        ],
-                        "text": "https://embeddedinterviewlab.com/coding/implement-memcpy/"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
                     }
-                  },
-                  {
-                    "type": "bulletList",
-                    "content": [
-                      {
-                        "type": "listItem",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "attrs": {
-                              "textAlign": "left",
-                              "indent": 1
-                            },
-                            "content": [
-                              {
-                                "type": "text",
-                                "marks": [
-                                  {
-                                    "type": "code"
-                                  }
-                                ],
-                                "text": "memcpy"
-                              },
-                              {
-                                "type": "text",
-                                "text": " copies forward, byte by byte"
-                              },
-                              {
-                                "type": "text",
-                                "marks": [
-                                  {
-                                    "type": "bold"
-                                  }
-                                ],
-                                "text": ", in "
-                              },
-                              {
-                                "type": "text",
-                                "marks": [
-                                  {
-                                    "type": "code"
-                                  }
-                                ],
-                                "text": "memcpy"
-                              },
-                              {
-                                "type": "text",
-                                "text": ", the source and destination memory addresses must not overlap. If the memory regions do overlap, the behavior of "
-                              },
-                              {
-                                "type": "text",
-                                "marks": [
-                                  {
-                                    "type": "code"
-                                  }
-                                ],
-                                "text": "memcpy"
-                              },
-                              {
-                                "type": "text",
-                                "text": " is "
-                              },
-                              {
-                                "type": "text",
-                                "marks": [
-                                  {
-                                    "type": "bold"
-                                  }
-                                ],
-                                "text": "undefined"
-                              },
-                              {
-                                "type": "text",
-                                "text": ", which can lead to data corruption. As you correctly noted, if there is any chance of an overlap, you must use "
-                              },
-                              {
-                                "type": "text",
-                                "marks": [
-                                  {
-                                    "type": "code"
-                                  }
-                                ],
-                                "text": "memmove"
-                              },
-                              {
-                                "type": "text",
-                                "text": " instead"
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": "left",
-                      "indent": 1
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "=> always"
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "textStyle",
-                            "attrs": {
-                              "color": "rgb(23, 76, 211)"
-                            }
-                          },
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": " use unsigned char"
-                      },
-                      {
-                        "type": "text",
-                        "text": " for byte copy "
-                      }
-                    ]
-                  },
-                  {
-                    "type": "bulletList",
-                    "content": [
-                      {
-                        "type": "listItem",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "attrs": {
-                              "textAlign": null,
-                              "indent": 0
-                            },
-                            "content": [
-                              {
-                                "type": "text",
-                                "marks": [
-                                  {
-                                    "type": "link",
-                                    "attrs": {
-                                      "href": "https://embeddedinterviewlab.com/coding/implement-memmove/",
-                                      "target": "_blank",
-                                      "rel": "noopener noreferrer",
-                                      "class": null
-                                    }
-                                  }
-                                ],
-                                "text": "https://embeddedinterviewlab.com/coding/implement-memmove/ "
-                              }
-                            ]
-                          },
-                          {
-                            "type": "bulletList",
-                            "content": [
-                              {
-                                "type": "listItem",
-                                "content": [
-                                  {
-                                    "type": "paragraph",
-                                    "attrs": {
-                                      "textAlign": null,
-                                      "indent": 0
-                                    },
-                                    "content": [
-                                      {
-                                        "type": "text",
-                                        "text": "memmove is safe "
-                                      }
-                                    ]
-                                  }
-                                ]
-                              },
-                              {
-                                "type": "listItem",
-                                "content": [
-                                  {
-                                    "type": "paragraph",
-                                    "attrs": {
-                                      "textAlign": null,
-                                      "indent": 0
-                                    },
-                                    "content": [
-                                      {
-                                        "type": "text",
-                                        "text": "If "
-                                      },
-                                      {
-                                        "type": "text",
-                                        "marks": [
-                                          {
-                                            "type": "code"
-                                          }
-                                        ],
-                                        "text": "dst"
-                                      },
-                                      {
-                                        "type": "text",
-                                        "text": " is below "
-                                      },
-                                      {
-                                        "type": "text",
-                                        "marks": [
-                                          {
-                                            "type": "code"
-                                          }
-                                        ],
-                                        "text": "src"
-                                      },
-                                      {
-                                        "type": "text",
-                                        "text": " (or the regions don't overlap), copy forward from the first byte; if "
-                                      },
-                                      {
-                                        "type": "text",
-                                        "marks": [
-                                          {
-                                            "type": "code"
-                                          }
-                                        ],
-                                        "text": "dst"
-                                      },
-                                      {
-                                        "type": "text",
-                                        "text": " is above "
-                                      },
-                                      {
-                                        "type": "text",
-                                        "marks": [
-                                          {
-                                            "type": "code"
-                                          }
-                                        ],
-                                        "text": "src"
-                                      },
-                                      {
-                                        "type": "text",
-                                        "text": " and they overlap, copy backward from the last byte."
-                                      }
-                                    ]
-                                  }
-                                ]
-                              }
-                            ]
-                          }
-                        ]
-                      },
-                      {
-                        "type": "listItem",
-                        "content": [
-                          {
-                            "type": "paragraph",
-                            "attrs": {
-                              "textAlign": null,
-                              "indent": 0
-                            },
-                            "content": [
-                              {
-                                "type": "text",
-                                "marks": [
-                                  {
-                                    "type": "link",
-                                    "attrs": {
-                                      "href": "https://embeddedinterviewlab.com/coding/sequence-number-wraparound/",
-                                      "target": "_blank",
-                                      "rel": "noopener noreferrer",
-                                      "class": null
-                                    }
-                                  }
-                                ],
-                                "text": "https://embeddedinterviewlab.com/coding/sequence-number-wraparound/"
-                              }
-                            ]
-                          }
-                        ]
-                      }
-                    ]
                   },
                   {
                     "type": "paragraph",
