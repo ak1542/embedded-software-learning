@@ -23628,6 +23628,46 @@
                                 ]
                               }
                             ]
+                          },
+                          {
+                            "type": "heading",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0,
+                              "level": 3
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "Implementation of malloc using a linked list, ring buffer, UART packet parsing + CRC  ("
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "link",
+                                    "attrs": {
+                                      "href": "https://claude.ai/artifact/EcnHtcNnzsf3JQZTZXt6zB",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "class": null
+                                    }
+                                  }
+                                ],
+                                "text": "https://claude.ai/artifact/EcnHtcNnzsf3JQZTZXt6zB"
+                              },
+                              {
+                                "type": "text",
+                                "text": ")"
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": "left",
+                              "indent": 0
+                            }
                           }
                         ]
                       },
@@ -23637,13 +23677,13 @@
                           {
                             "type": "paragraph",
                             "attrs": {
-                              "textAlign": null,
+                              "textAlign": "left",
                               "indent": 0
                             },
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Implementation of malloc using a linked list "
+                                "text": "Malloc implementation "
                               }
                             ]
                           },
@@ -23874,9 +23914,140 @@
                             "content": [
                               {
                                 "type": "text",
-                                "text": "Implement ring buffer (0 slots wasted-> use size or (head -tail for size)  and 1 wasted, head+1 ==tail ->full)"
+                                "text": "Implement ring buffer ("
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "link",
+                                    "attrs": {
+                                      "href": "https://claude.ai/artifact/FsuBg6TjfEEb1EScBJunHv#e7ebb284-a661",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "class": null
+                                    }
+                                  }
+                                ],
+                                "text": "https://claude.ai/artifact/FsuBg6TjfEEb1EScBJunHv#e7ebb284-a661"
+                              },
+                              {
+                                "type": "text",
+                                "text": ") "
                               }
                             ]
+                          },
+                          {
+                            "type": "bulletList",
+                            "content": [
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "if not a power-of-2 size, waste one slot -> head+1==tail (full), tail==head (empty), release at the end"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "for wrap-around, % only works until overflow, so need"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "for pow 2,  mask = N-1, (full) head-tail==N, (empy) head==tail"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "listItem",
+                                "content": [
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "text",
+                                        "text": "always release (++ do at the end, tail in pop, head in push)"
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "paragraph",
+                                    "attrs": {
+                                      "textAlign": null,
+                                      "indent": 0
+                                    }
+                                  },
+                                  {
+                                    "type": "callout",
+                                    "attrs": {
+                                      "variant": "danger"
+                                    },
+                                    "content": [
+                                      {
+                                        "type": "paragraph",
+                                        "attrs": {
+                                          "textAlign": null,
+                                          "indent": 0
+                                        },
+                                        "content": [
+                                          {
+                                            "type": "text",
+                                            "text": "For the ring buffer, there is one more solution using mode%size, and init tail= -1, but this is not safe for producer and consumer."
+                                          }
+                                        ]
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            }
                           }
                         ]
                       },
