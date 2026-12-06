@@ -54414,6 +54414,52 @@
                 ]
               },
               {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "\"PLDM, or Platform Level Data Model, is a DMTF standard for management communication between components inside a platform, typically between a BMC and devices like NICs, GPUs, SSDs, or CXL devices. It defines the commands and data formats and usually runs over MCTP, which can run over SMBus, I3C, or PCIe."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "We need it because a server has devices from many vendors. Without a standard, each would need its own custom commands for sensors, inventory and firmware update. With PLDM, the BMC can discover what a device supports and manage it in a common way, so integration effort is much lower."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "It's divided into types, such as Type 2 for monitoring and control, Type 5 for firmware update and Type 6 for Redfish Device Enablement. At Samsung, I've owned modules for PLDM Type 5 and Type 6 over MCTP on I2C.\""
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
+              },
+              {
                 "type": "image",
                 "attrs": {
                   "src": "content/media/2026-11/mw0wa8yh-89014.jpg",
@@ -54427,7 +54473,13 @@
                 "attrs": {
                   "textAlign": null,
                   "indent": 0
-                }
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "“The I2C target receives bytes with a per-byte interrupt into a buffer. On the STOP interrupt, the driver checks the SMBus command code and PEC to confirm it’s MCTP, and hands the payload to the MCTP layer. MCTP checks SOM, EOM, and sequence number, and keeps reassembling until the EOM packet arrives. Then it reads the message type from the message body, and for type 1 passes the message to the PLDM layer, which decodes the PLDM header and dispatches the command\""
+                  }
+                ]
               },
               {
                 "type": "paragraph",
@@ -54626,6 +54678,295 @@
                 "attrs": {
                   "textAlign": null,
                   "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "textStyle",
+                        "attrs": {
+                          "color": ""
+                        }
+                      },
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "PLDM Type 5"
+                  },
+                  {
+                    "type": "text",
+                    "text": " is "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      },
+                      {
+                        "type": "highlight"
+                      }
+                    ],
+                    "text": "the Platform Level Data Model (PLDM) for Firmware Update specification"
+                  },
+                  {
+                    "type": "text",
+                    "text": " (defined in DMTF standard "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "DSP0267"
+                  },
+                  {
+                    "type": "text",
+                    "text": "). It defines the message formats, commands, and workflows used to update firmware on hardware components within a platform management subsystem."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "MY work : "
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Analysed and implemented all the mandatory commands"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "5-second delay using a peri timer before sending GetFirmwareData"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": " Implemented a timeout for delayed response"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Implemented device-to-host  command services "
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": " Implemented the RDEmulipart command to transfer data in chunks using the next data transfer handler"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Retry for multipart command for previous handler"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Implemented retry when getting a retry error code in case of (device-> host)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Implemented a state machine and returned the correct error code in different scenarios"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Allowed only one update process at a time. (lock with disabled interrupts)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Wrote UT for different scenarios "
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Tested with UT & MSVP and BMC on different setups like"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": " Qemu, FPGA, ASIC"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
                 }
               },
               {
@@ -54743,6 +55084,150 @@
                     "text": "PLDM Type 6 :"
                   }
                 ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "textStyle",
+                        "attrs": {
+                          "color": ""
+                        }
+                      },
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "PLDM Type 6"
+                  },
+                  {
+                    "type": "text",
+                    "text": " is "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      },
+                      {
+                        "type": "highlight"
+                      }
+                    ],
+                    "text": "PLDM for Redfish Device Enablement (RDE), a DMTF specification (DSP0218) that lets complex internal server devices expose Redfish-style management data to a Management Controller (MC) or BMC."
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "My work :"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Defined the database in the form of a BEJ tree by analysing different specs (Redfish, CXL-Redfish mapping, PDLM type 2) "
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Mandatory command, state machine, timeout, error code"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Identified the requirement of the VUC command and implemented it "
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "tested"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
               },
               {
                 "type": "paragraph",
@@ -54986,6 +55471,658 @@
                     "text": "PCIe and CXL"
                   }
                 ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "PCIe"
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "textStyle",
+                        "attrs": {
+                          "color": ""
+                        }
+                      },
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "PCIe"
+                  },
+                  {
+                    "type": "text",
+                    "text": " (Peripheral Component Interconnect Express) is "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      },
+                      {
+                        "type": "highlight"
+                      }
+                    ],
+                    "text": "a high-speed interface standard used inside computers to connect the motherboard with hardware components like graphics cards, SSDs, and network cards"
+                  },
+                  {
+                    "type": "text",
+                    "text": ". Instead of sharing one slow, parallel path like older standards, PCIe uses dedicated point-to-point serial connections called "
+                  },
+                  {
+                    "type": "text",
+                    "marks": [
+                      {
+                        "type": "bold"
+                      }
+                    ],
+                    "text": "lanes"
+                  },
+                  {
+                    "type": "text",
+                    "text": " for fast, low-latency data transfer"
+                  }
+                ]
+              },
+              {
+                "type": "bulletList",
+                "content": [
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "PCIe 1.0:"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " 2.5 GT/s — up to "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "250 MB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x1) or "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "4 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x16)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "PCIe 2.0:"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " 5.0 GT/s — up to "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "500 MB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x1) or "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "8 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x16)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "PCIe 3.0:"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " 8.0 GT/s — up to "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "1 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x1) or "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "~15.75 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x16)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "PCIe 4.0:"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " 16.0 GT/s — up to "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "2 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x1) or "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "~31.5 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x16)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "PCIe 5.0:"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " 32.0 GT/s — up to "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "4 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x1) or "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "~63 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x16)"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "PCIe 6.0:"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " 64.0 GT/s — up to "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "8 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x1) or "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              },
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "~126 GB/s"
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "textStyle",
+                                "attrs": {
+                                  "color": ""
+                                }
+                              }
+                            ],
+                            "text": " (x16)"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
               },
               {
                 "type": "paragraph",
@@ -55561,6 +56698,494 @@
                           "width": 50,
                           "align": "center"
                         }
+                      },
+                      {
+                        "type": "heading",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0,
+                          "level": 2
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "1. What is CXL? Make notes ??"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "blockquote",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"CXL, Compute Express Link, is an open interconnect that runs on top of the PCIe physical layer, so it uses the same lanes and connectors. The difference is that PCIe is not cache-coherent, so  software cache management to share data with the CPU. CXL adds hardware coherency, so CPUs, accelerators, and memory devices can share memory directly. It does this with three protocols on one link: "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "link",
+                                    "attrs": {
+                                      "href": "http://CXL.io",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "class": null
+                                    }
+                                  }
+                                ],
+                                "text": "CXL.io"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", which is basically PCIe and handles enumeration, config, and interrupts; CXL.cache, where a device caches host memory; and CXL.mem, where the host accesses device memory with normal load/store.\""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Go deeper:"
+                          },
+                          {
+                            "type": "text",
+                            "text": " "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "link",
+                                "attrs": {
+                                  "href": "http://CXL.io",
+                                  "target": "_blank",
+                                  "rel": "noopener noreferrer",
+                                  "class": null
+                                }
+                              }
+                            ],
+                            "text": "CXL.io"
+                          },
+                          {
+                            "type": "text",
+                            "text": " is mandatory for every device. Device types are defined by which protocols they support: Type 1 is io + cache, Type 2 is io + cache + mem, and Type 3 is io + mem."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "heading",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0,
+                          "level": 2
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "2. What is a Type 3 device?"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "blockquote",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"A Type 3 device is a memory expander. It supports "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "link",
+                                    "attrs": {
+                                      "href": "http://CXL.io",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "class": null
+                                    }
+                                  }
+                                ],
+                                "text": "CXL.io"
+                              },
+                              {
+                                "type": "text",
+                                "text": " and CXL.mem but not CXL.cache. It's essentially "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "DRAM"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", or persistent memory, "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "behind a CXL endpoint with a memory controller"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", and it has no compute for the host to use. It's used to add capacity and bandwidth beyond what the CPU's DDR channels allow. The device is a passive target: it only responds to host requests and never initiates coherent requests to the host.\""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "heading",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0,
+                          "level": 2
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "3. How does it work?"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "blockquote",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"First, the host enumerates it over "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "link",
+                                    "attrs": {
+                                      "href": "http://CXL.io",
+                                      "target": "_blank",
+                                      "rel": "noopener noreferrer",
+                                      "class": null
+                                    }
+                                  }
+                                ],
+                                "text": "CXL.io"
+                              },
+                              {
+                                "type": "text",
+                                "text": " as a PCIe function with the CXL DVSEC, and learns its capacity through mailbox commands like Identify Memory Device. Then the host programs HDM decoders"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": ", Host-managed Device Memory decoders"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", to map a range of host physical addresses to the device's memory. After that, a "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "normal CPU load or store"
+                              },
+                              {
+                                "type": "text",
+                                "text": " to that address goes out through the root port as a CXL.mem request. The device translates the host physical address to a device physical address and accesses its media. The OS usually sees this memory as a CPU-less "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "NUMA node"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", with somewhat higher latency than local DRAM. In parallel, the device firmware handles management through the mailbox: health info, event logs, poison and error handling, firmware update, and sanitize.\""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "bold"
+                              }
+                            ],
+                            "text": "Go deeper:"
+                          },
+                          {
+                            "type": "text",
+                            "text": " HDM decoders can also interleave across several devices for bandwidth. On Linux, the driver stack is "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "cxl_acpi"
+                          },
+                          {
+                            "type": "text",
+                            "text": ", "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "cxl_pci"
+                          },
+                          {
+                            "type": "text",
+                            "text": ", "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "cxl_mem"
+                          },
+                          {
+                            "type": "text",
+                            "text": ", and "
+                          },
+                          {
+                            "type": "text",
+                            "marks": [
+                              {
+                                "type": "code"
+                              }
+                            ],
+                            "text": "cxl_region"
+                          },
+                          {
+                            "type": "text",
+                            "text": "."
+                          }
+                        ]
+                      },
+                      {
+                        "type": "heading",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0,
+                          "level": 2
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "4. How does the host cache device memory?"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "blockquote",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"Because the device memory is mapped into the host physical address space as HDM, the CPU treats it like normal memory. Lines are cached in L1, L2, and LLC, with no special software. CXL.mem carries the requests: the host sends M2S requests like "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "MemRd"
+                              },
+                              {
+                                "type": "text",
+                                "text": " and "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "MemWr"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", and the device answers with S2M responses, data or completions. For a Type 3 device, the device doesn't cache host memory and doesn't modify lines behind the host's back,"
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": " so there's no coherency problem to resolve. "
+                              },
+                              {
+                                "type": "text",
+                                "text": "The host can cache freely and write back dirty lines on eviction. For Type 2 devices, where the device can also modify its memory, "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "CXL uses bias-based coherency, "
+                              },
+                              {
+                                "type": "text",
+                                "text": "host bias versus device bias, to decide who has to be consulted. In CXL 3.x, Back-Invalidate lets a device invalidate lines the host has cached, which matters for memory sharing across hosts.\""
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "type": "heading",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0,
+                          "level": 2
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "5. How does a device cache host memory?"
+                          }
+                        ]
+                      },
+                      {
+                        "type": "blockquote",
+                        "content": [
+                          {
+                            "type": "paragraph",
+                            "attrs": {
+                              "textAlign": null,
+                              "indent": 0
+                            },
+                            "content": [
+                              {
+                                "type": "text",
+                                "text": "\"That's CXL.cache, which Type 1 and Type 2 devices support, but Type 3 does not. The device has its own coherent cache and sends requests to the host over the "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "D2H"
+                              },
+                              {
+                                "type": "text",
+                                "text": " channel, such as read-shared or read-own. The host's home agent tracks the device as a sharer or owner. If a CPU core later needs a line the device holds, the host sends a snoop over "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "H2D"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", and the device responds with its state and writes back data if the line is modified. "
+                              },
+                              {
+                                "type": "text",
+                                "marks": [
+                                  {
+                                    "type": "bold"
+                                  }
+                                ],
+                                "text": "All of this is done in hardware"
+                              },
+                              {
+                                "type": "text",
+                                "text": ", with no software flush or DMA sync.\""
+                              }
+                            ]
+                          }
+                        ]
                       },
                       {
                         "type": "paragraph",
@@ -56150,957 +57775,6 @@
                 ]
               },
               {
-                "type": "horizontalRule"
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ],
-                    "text": "Q1. Tell me about yourself."
-                  }
-                ]
-              },
-              {
-                "type": "blockquote",
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "\"Hi, I'm Akhil Kumar. I have over three years of experience as an Embedded Firmware Engineer at Samsung Semiconductor in Bengaluru. At Samsung, we are working on ARM-based firmware for a CXL device. In Cxl FW , I own  multiple  end to end modules, from analizing , requirements gathering from specs  and "
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": " My key works includes :"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": ","
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "PLDM Type 5  for Side band firmware update. PLDM Type 6, To enable the Redfish  services on Device."
-                      },
-                      {
-                        "type": "text",
-                        "text": " "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "DCU, the Direct Control Unit."
-                      },
-                      {
-                        "type": "text",
-                        "text": " which is hardware IP to tests DDR5 memory. "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "OCP firmware recovery. Where "
-                      },
-                      {
-                        "type": "text",
-                        "text": " I worked on secure recovery flows with Caliptra as the root of trust."
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "Apart from these, whenever I get bandwidth I help the wider team. I debug issues in other modules, I've improved our firmware design, for example by designing a common test handler, and I helped the team develop BMC-side PLDM support so we could test our device end to end."
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "horizontalRule"
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ],
-                    "text": "Q2. Tell me about your PLDM projects."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "What is PLDM : "
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "“PLDM, the Platform Level Data Model, is a DMTF standard for communication between a management controller, like a BMC, and the devices on the platform, such as NICs, GPUs, drives and CXL modules. PLDM messages are carried over MCTP, and MCTP in turn runs over different physical bindings like SMBus/I2C, PCIe VDM, and I3C."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "PLDM is not one spec but a family, and each type serves a different purpose. "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ],
-                    "text": "Type 0"
-                  },
-                  {
-                    "type": "text",
-                    "text": " is the base spec. It defines the common PLDM header, which has the request/response bit, the instance ID, the PLDM type and the command code. It also defines the discovery commands such as GetTID, GetPLDMVersion, GetPLDMTypes, and GetPLDMCommands. Every other PLDM type builds on this base. "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ],
-                    "text": "Type 2"
-                  },
-                  {
-                    "type": "text",
-                    "text": " covers platform monitoring and control, meaning sensors and effectors. "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ],
-                    "text": "Type 5"
-                  },
-                  {
-                    "type": "text",
-                    "text": " is for firmware updates, where the BMC can update device firmware in a standard way. "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ],
-                    "text": "Type 6"
-                  },
-                  {
-                    "type": "text",
-                    "text": " is Redfish Device Enablement, RDE. It lets a device expose its data in Redfish form without running a full Redfish server. The device uses a compact binary JSON encoding called BEJ, and the BMC translates it into standard Redfish for the outside world."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "So the main benefit of PLDM is that the BMC can manage devices from different vendors in a standard way, over a simple transport, without each vendor needing a custom protocol.”"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "More on PLDM type "
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "PLDM type 5:"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "It is a standard to Update fw, sideband (without the host running),  when the host-to-device link is down ( CCI command) "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "BMC  -> switch ->D1  and D2, simaltenously  update on both device"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "my work "
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "PLDM handler implementation "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "End-to-end command Implementation "
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "callout",
-                "attrs": {
-                  "variant": "info"
-                },
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "PMB, smb -> CCI command"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "DOC -> DOE discovery, compliance DOE"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "vdm -> mctp -> pldm"
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "smbus -> mctp -> pldm "
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "challenges:"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Toughest modules, no experience, new to everyone, even in the market"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "ambiguity in module,"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Testing with BMC "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "device to host "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "timeout "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "slot number "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "RDE multipart "
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "PLDM type 6 :"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "The third is "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ],
-                    "text": "PLDM Type 6"
-                  },
-                  {
-                    "type": "text",
-                    "text": ", which is Redfish Device Enablement. "
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "No need for full Redfish server functionality on the device side; the Redfish server is huge, and more resource-intensive memory processing is needed"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Redfish is for common use, so it's in JSON format; the same Redfish tool can work on our "
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "my work"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Define database and schema "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Define PDR for database connection"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Dictionary storage mechanism "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Integrated BEJ encoding/decoding lib"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "All mandatory commands "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Common framework for RDE multipart"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Timeout state machine:  everything"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Challenges:"
-                  }
-                ]
-              },
-              {
-                "type": "bulletList",
-                "content": [
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Multiple specs: Redfish, resource, PLDM type 6, CXL Redfish mapping "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "discretionary storage"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Making connections between multiple specs "
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  {
-                    "type": "listItem",
-                    "content": [
-                      {
-                        "type": "paragraph",
-                        "attrs": {
-                          "textAlign": null,
-                          "indent": 0
-                        },
-                        "content": [
-                          {
-                            "type": "text",
-                            "text": "Testing "
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
                 "type": "paragraph",
                 "attrs": {
                   "textAlign": null,
@@ -57556,521 +58230,6 @@
                       {
                         "type": "text",
                         "text": "\"AI tool\""
-                      }
-                    ]
-                  },
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "CXL"
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0,
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "1. What is CXL? Make notes ??"
-                  }
-                ]
-              },
-              {
-                "type": "blockquote",
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "\"CXL, Compute Express Link, is an open interconnect that runs on top of the PCIe physical layer, so it uses the same lanes and connectors. The difference is that PCIe is not cache-coherent, so  software cache management to share data with the CPU. CXL adds hardware coherency, so CPUs, accelerators, and memory devices can share memory directly. It does this with three protocols on one link: "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "link",
-                            "attrs": {
-                              "href": "http://CXL.io",
-                              "target": "_blank",
-                              "rel": "noopener noreferrer",
-                              "class": null
-                            }
-                          }
-                        ],
-                        "text": "CXL.io"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", which is basically PCIe and handles enumeration, config, and interrupts; CXL.cache, where a device caches host memory; and CXL.mem, where the host accesses device memory with normal load/store.\""
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ],
-                    "text": "Go deeper:"
-                  },
-                  {
-                    "type": "text",
-                    "text": " "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "link",
-                        "attrs": {
-                          "href": "http://CXL.io",
-                          "target": "_blank",
-                          "rel": "noopener noreferrer",
-                          "class": null
-                        }
-                      }
-                    ],
-                    "text": "CXL.io"
-                  },
-                  {
-                    "type": "text",
-                    "text": " is mandatory for every device. Device types are defined by which protocols they support: Type 1 is io + cache, Type 2 is io + cache + mem, and Type 3 is io + mem."
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0,
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "2. What is a Type 3 device?"
-                  }
-                ]
-              },
-              {
-                "type": "blockquote",
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "\"A Type 3 device is a memory expander. It supports "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "link",
-                            "attrs": {
-                              "href": "http://CXL.io",
-                              "target": "_blank",
-                              "rel": "noopener noreferrer",
-                              "class": null
-                            }
-                          }
-                        ],
-                        "text": "CXL.io"
-                      },
-                      {
-                        "type": "text",
-                        "text": " and CXL.mem but not CXL.cache. It's essentially "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "DRAM"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", or persistent memory, "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "behind a CXL endpoint with a memory controller"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", and it has no compute for the host to use. It's used to add capacity and bandwidth beyond what the CPU's DDR channels allow. The device is a passive target: it only responds to host requests and never initiates coherent requests to the host.\""
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0,
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "3. How does it work?"
-                  }
-                ]
-              },
-              {
-                "type": "blockquote",
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "\"First, the host enumerates it over "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "link",
-                            "attrs": {
-                              "href": "http://CXL.io",
-                              "target": "_blank",
-                              "rel": "noopener noreferrer",
-                              "class": null
-                            }
-                          }
-                        ],
-                        "text": "CXL.io"
-                      },
-                      {
-                        "type": "text",
-                        "text": " as a PCIe function with the CXL DVSEC, and learns its capacity through mailbox commands like Identify Memory Device. Then the host programs HDM decoders"
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": ", Host-managed Device Memory decoders"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", to map a range of host physical addresses to the device's memory. After that, a "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "normal CPU load or store"
-                      },
-                      {
-                        "type": "text",
-                        "text": " to that address goes out through the root port as a CXL.mem request. The device translates the host physical address to a device physical address and accesses its media. The OS usually sees this memory as a CPU-less "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "NUMA node"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", with somewhat higher latency than local DRAM. In parallel, the device firmware handles management through the mailbox: health info, event logs, poison and error handling, firmware update, and sanitize.\""
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "bold"
-                      }
-                    ],
-                    "text": "Go deeper:"
-                  },
-                  {
-                    "type": "text",
-                    "text": " HDM decoders can also interleave across several devices for bandwidth. On Linux, the driver stack is "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "code"
-                      }
-                    ],
-                    "text": "cxl_acpi"
-                  },
-                  {
-                    "type": "text",
-                    "text": ", "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "code"
-                      }
-                    ],
-                    "text": "cxl_pci"
-                  },
-                  {
-                    "type": "text",
-                    "text": ", "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "code"
-                      }
-                    ],
-                    "text": "cxl_mem"
-                  },
-                  {
-                    "type": "text",
-                    "text": ", and "
-                  },
-                  {
-                    "type": "text",
-                    "marks": [
-                      {
-                        "type": "code"
-                      }
-                    ],
-                    "text": "cxl_region"
-                  },
-                  {
-                    "type": "text",
-                    "text": "."
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0,
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "4. How does the host cache device memory?"
-                  }
-                ]
-              },
-              {
-                "type": "blockquote",
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "\"Because the device memory is mapped into the host physical address space as HDM, the CPU treats it like normal memory. Lines are cached in L1, L2, and LLC, with no special software. CXL.mem carries the requests: the host sends M2S requests like "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "MemRd"
-                      },
-                      {
-                        "type": "text",
-                        "text": " and "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "MemWr"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", and the device answers with S2M responses, data or completions. For a Type 3 device, the device doesn't cache host memory and doesn't modify lines behind the host's back,"
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": " so there's no coherency problem to resolve. "
-                      },
-                      {
-                        "type": "text",
-                        "text": "The host can cache freely and write back dirty lines on eviction. For Type 2 devices, where the device can also modify its memory, "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "CXL uses bias-based coherency, "
-                      },
-                      {
-                        "type": "text",
-                        "text": "host bias versus device bias, to decide who has to be consulted. In CXL 3.x, Back-Invalidate lets a device invalidate lines the host has cached, which matters for memory sharing across hosts.\""
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "type": "heading",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0,
-                  "level": 2
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "5. How does a device cache host memory?"
-                  }
-                ]
-              },
-              {
-                "type": "blockquote",
-                "content": [
-                  {
-                    "type": "paragraph",
-                    "attrs": {
-                      "textAlign": null,
-                      "indent": 0
-                    },
-                    "content": [
-                      {
-                        "type": "text",
-                        "text": "\"That's CXL.cache, which Type 1 and Type 2 devices support, but Type 3 does not. The device has its own coherent cache and sends requests to the host over the "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "D2H"
-                      },
-                      {
-                        "type": "text",
-                        "text": " channel, such as read-shared or read-own. The host's home agent tracks the device as a sharer or owner. If a CPU core later needs a line the device holds, the host sends a snoop over "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "H2D"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", and the device responds with its state and writes back data if the line is modified. "
-                      },
-                      {
-                        "type": "text",
-                        "marks": [
-                          {
-                            "type": "bold"
-                          }
-                        ],
-                        "text": "All of this is done in hardware"
-                      },
-                      {
-                        "type": "text",
-                        "text": ", with no software flush or DMA sync.\""
                       }
                     ]
                   }
