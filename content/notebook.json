@@ -54380,26 +54380,6 @@
             "type": "doc",
             "content": [
               {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "Overview :"
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
-              },
-              {
                 "type": "heading",
                 "attrs": {
                   "textAlign": null,
@@ -54412,52 +54392,6 @@
                     "text": "PLDM"
                   }
                 ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "\"PLDM, or Platform Level Data Model, is a DMTF standard for management communication between components inside a platform, typically between a BMC and devices like NICs, GPUs, SSDs, or CXL devices. It defines the commands and data formats and usually runs over MCTP, which can run over SMBus, I3C, or PCIe."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "We need it because a server has devices from many vendors. Without a standard, each would need its own custom commands for sensors, inventory and firmware update. With PLDM, the BMC can discover what a device supports and manage it in a common way, so integration effort is much lower."
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                },
-                "content": [
-                  {
-                    "type": "text",
-                    "text": "It's divided into types, such as Type 2 for monitoring and control, Type 5 for firmware update and Type 6 for Redfish Device Enablement. At Samsung, I've owned modules for PLDM Type 5 and Type 6 over MCTP on I2C.\""
-                  }
-                ]
-              },
-              {
-                "type": "paragraph",
-                "attrs": {
-                  "textAlign": null,
-                  "indent": 0
-                }
               },
               {
                 "type": "image",
@@ -55302,6 +55236,13 @@
                 ]
               },
               {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
+                }
+              },
+              {
                 "type": "bulletList",
                 "content": [
                   {
@@ -55352,7 +55293,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Bist over CCI, cxl common interface  background task"
+                            "text": "BIST over CCI, cxl common interface  background task"
                           }
                         ]
                       }
@@ -55409,6 +55350,18 @@
                             "text": "interrupt "
                           }
                         ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        }
                       }
                     ]
                   }
