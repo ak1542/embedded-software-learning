@@ -693,10 +693,12 @@
                         ]
                       },
                       {
-                        "type": "paragraph",
+                        "type": "image",
                         "attrs": {
-                          "textAlign": null,
-                          "indent": 0
+                          "src": "content/media/2026-12/my5isi08-104829.jpg",
+                          "alt": "104829",
+                          "width": null,
+                          "align": "center"
                         }
                       }
                     ]
@@ -713,7 +715,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "in unsigned int overflow is not an issue and in signed it is"
+                            "text": "unsigned int overflow not an issue and in signed int overflow UB in c"
                           }
                         ]
                       }
@@ -731,9 +733,34 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "INT_MAX = (1U<<31)-1, INT_MIN = - (1U<<31)"
+                            "text": "INT_MAX = (1U<<31)-1 or unit max = ~(0U) "
                           }
                         ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "Int min = (int32)(1u<<31), umin is 0 "
+                          }
+                        ]
+                      },
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        }
                       }
                     ]
                   },
