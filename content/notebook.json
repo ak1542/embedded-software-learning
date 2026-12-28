@@ -671,6 +671,19 @@
                 "attrs": {
                   "textAlign": null,
                   "indent": 0
+                },
+                "content": [
+                  {
+                    "type": "text",
+                    "text": "Not using int, long etc because size is platform dependent "
+                  }
+                ]
+              },
+              {
+                "type": "paragraph",
+                "attrs": {
+                  "textAlign": null,
+                  "indent": 0
                 }
               },
               {
