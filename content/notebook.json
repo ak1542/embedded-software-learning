@@ -1056,7 +1056,7 @@
                         "content": [
                           {
                             "type": "text",
-                            "text": "Three issue, false caching, atomicity, 2 read and write"
+                            "text": "Three issue, false caching, atomicity, 2 read and write, fault in some processor "
                           }
                         ]
                       }
@@ -1075,6 +1075,24 @@
                           {
                             "type": "text",
                             "text": "Alignment possible more then data bus width if supported dual read and write ime arm r8 , unit64_t"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "type": "listItem",
+                    "content": [
+                      {
+                        "type": "paragraph",
+                        "attrs": {
+                          "textAlign": null,
+                          "indent": 0
+                        },
+                        "content": [
+                          {
+                            "type": "text",
+                            "text": "For structure size is multiple of maximum element size "
                           }
                         ]
                       }
